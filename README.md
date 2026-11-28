@@ -229,6 +229,10 @@ To see JSON and crawl GronnFalk go to this page:
 GronnFalk is licensed under the Apache License 2.0,
 <a href="https://github.com/LiamProsser77/gronnfalk/blob/main/LICENSE">For more see here.</a>
 
+<br> 
+
+The GronnFalk logo was fully hand drawn by Liam Prosser
+
 
 
 
