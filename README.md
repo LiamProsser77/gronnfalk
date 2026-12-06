@@ -220,6 +220,20 @@ To see JSON and crawl GronnFalk go to this page:
   <img src="https://contrib.rocks/image?repo=LiamProsser77/gronnfalk" />
 </a>
 
+## Built-In Browser Support
+
+GronnFalk is included as an optional built-in search engine preset in **[Nordstjernen Sol](https://github.com/nordstjernen-web/nordstjernen-sol-browser)** (v1.0.56+), an open-source, zero-telemetry desktop browser with a custom rendering engine built by [@andreasrosdal](https://github.com/andreasrosdal).
+
+### How to Enable GronnFalk in Nordstjernen Sol
+1. Open **Settings**
+2. Under **Search engine**, open the dropdown menu and select **GronnFalk**.
+
+### Using GronnFalk in Other Browsers
+You can also add GronnFalk as a custom search engine in **Firefox, Brave, Vivaldi, LibreWolf, or Chromium** using this query URL:
+```text
+https://liamprosser77.github.io/gronnfalk/results.html?q=%s
+```
+
 
 ### License 
 <a href="https://www.apache.org/licenses/LICENSE-2.0.html">
