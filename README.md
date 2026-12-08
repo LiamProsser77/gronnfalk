@@ -90,13 +90,6 @@ docker compose down
 git pull
 docker compose up -d --build
 ```
-
-#### Docker Files
-
-- `Dockerfile` — Builds the GronnFalk Docker image.
-- `docker-compose.yml` — Runs the GronnFalk container.
-- `.dockerignore` — Excludes unnecessary files from the image.
-
 </details>
 
 <details>
@@ -160,15 +153,13 @@ Once deployment is complete, Render will provide you with a URL for your own Gro
 
 ## About GronnFalk
 
-GronnFalk was founded on **August 14, 2026**, from an unexpected source of inspiration: a bar of soap.
+GronnFalk was founded on **August 14, 2026**, when it was made, it was created from a bar of soap.
 
-A unique texture inside the soap closely resembled the shape of what would eventually become the GronnFalk logo. That small coincidence sparked the idea behind the project and marked the beginning of GronnFalk.
-
-Since then, GronnFalk has grown into a privacy-focused search engine built around **simplicity, privacy, and open development**.
+A tiny part of the soap closely resembled the shape of what would then become the GronnFalk logo.
 
 The project is developed publicly on GitHub, where the community can explore the code, report issues, suggest ideas, and contribute.
 
-**A search engine born from an unlikely inspiration.**
+**A search engine with No AI.**
 
 ## Community
 
@@ -192,7 +183,7 @@ Need help or want to connect? Join the GronnFalk community:
 
 **Simple pronunciation:** **GRON-falk**
 
-The name **GronnFalk** was inspired by Norwegian-style naming, giving the project its distinctive sound and character. In English it means **Green Falcon**.
+The name **GronnFalk** was by Norwegian naming. In English it means **Green Falcon**.
 
 <details>
   <summary><strong>Screenshots</strong></summary>
