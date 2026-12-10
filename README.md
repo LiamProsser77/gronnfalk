@@ -15,7 +15,7 @@
   <strong>"The simple soap search"</strong><br/>
 </p>
 
-GronnFalk is an open-source, privacy-focused metasearch engine built for a simple and independent search experience.
+GronnFalk is a simple, hackable metasearch engine that gives you real, private search results.
 
 <details>
   <summary><strong>Search Engines crawled by GronnFalk</strong></summary>
@@ -213,7 +213,8 @@ To see JSON and crawl GronnFalk go to this page:
   <img src="https://contrib.rocks/image?repo=LiamProsser77/gronnfalk" />
 </a>
 
-## Built-In Browser Support
+<details>
+  <summary><strong>Built-In Browser Support</strong></summary>
 
 GronnFalk is included as an optional built-in search engine preset in **[Nordstjernen Sol](https://github.com/nordstjernen-web/nordstjernen-sol-browser)** (v1.0.56+), an open-source, zero-telemetry desktop browser with a custom rendering engine built by [@andreasrosdal](https://github.com/andreasrosdal).
 
@@ -226,7 +227,7 @@ You can also add GronnFalk as a custom search engine in **Firefox, Brave, Vivald
 ```text
 https://liamprosser77.github.io/gronnfalk/results.html?q=%s
 ```
-
+</details>
 
 ### License 
 <a href="https://www.apache.org/licenses/LICENSE-2.0.html">
