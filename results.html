@@ -1,324 +1,364 @@
 <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<html lang="en"> <head> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GronnFalk Search</title>
+    <link rel="icon" type="image/png" href="favicon3.png">
 
-<title>GronnFalk Search</title> <link rel="icon" type="image/png" href="favicon3.png">
+    <script src="theme.js"></script>
+    <link rel="stylesheet" href="theme.css">
 
-<script src="theme.js"></script>
-<link rel="stylesheet" href="theme.css">
+    <style>
+        * {
+            box-sizing: border-box;
+        }
 
-<style>
-    * {
-        box-sizing: border-box;
-    }
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+        }
 
-    body {
-        margin: 0;
-        font-family: Arial, Helvetica, sans-serif;
-        background: var(--bg);
-        color: var(--text);
-    }
-
-    .topbar {
-        display: flex;
-        align-items: center;
-        gap: 20px;
-        padding: 18px 30px;
-        border-bottom: 1px solid var(--border);
-    }
-
-    .logo {
-        font-size: 26px;
-        font-weight: bold;
-        color: var(--accent);
-        text-decoration: none;
-        white-space: nowrap;
-    }
-
-    .search-container {
-        flex: 1;
-        max-width: 750px;
-    }
-
-    .search-form {
-        display: flex;
-        width: 100%;
-    }
-
-    .search-input {
-        flex: 1;
-        padding: 13px 16px;
-        font-size: 16px;
-        border: 1px solid var(--border-strong);
-        border-right: none;
-        border-radius: 8px 0 0 8px;
-        outline: none;
-        background: var(--surface);
-        color: var(--text);
-    }
-
-    .search-input::placeholder {
-        color: var(--text-subtle);
-    }
-
-    .search-input:focus {
-        border-color: var(--accent);
-    }
-
-    .search-button {
-        padding: 0 22px;
-        border: none;
-        background: var(--accent);
-        color: var(--on-accent);
-        font-size: 16px;
-        font-weight: bold;
-        border-radius: 0 8px 8px 0;
-        cursor: pointer;
-    }
-
-    .search-button:hover {
-        opacity: 0.9;
-    }
-
-    .tabs {
-        max-width: 900px;
-        margin: 0 auto;
-        padding: 18px 25px 0;
-    }
-
-    .tabs a {
-        display: inline-block;
-        margin-right: 25px;
-        padding-bottom: 10px;
-        color: var(--text-muted);
-        text-decoration: none;
-        font-size: 15px;
-    }
-
-    .tabs a.active {
-        color: var(--text-strong);
-        border-bottom: 2px solid var(--accent);
-        font-weight: bold;
-    }
-
-    .results {
-        max-width: 900px;
-        margin: 0 auto;
-        padding: 25px;
-    }
-
-    .wikipedia-box {
-        display: none;
-        margin-bottom: 30px;
-        padding: 20px;
-        border: 1px solid var(--border);
-        border-radius: 10px;
-        background: var(--surface);
-    }
-
-    .wikipedia-box.visible {
-        display: block;
-    }
-
-    .wikipedia-title {
-        margin: 0 0 10px;
-        font-size: 24px;
-        color: var(--text);
-    }
-
-    .wikipedia-label {
-        margin-bottom: 6px;
-        font-size: 13px;
-        font-weight: bold;
-        color: var(--text-muted);
-        text-transform: uppercase;
-    }
-
-    .wikipedia-content {
-        display: flex;
-        gap: 18px;
-        align-items: flex-start;
-    }
-
-    .wikipedia-image {
-        width: 150px;
-        height: 150px;
-        object-fit: cover;
-        border-radius: 8px;
-        flex-shrink: 0;
-    }
-
-    .wikipedia-description {
-        margin: 0 0 12px;
-        color: var(--text-muted);
-        line-height: 1.5;
-        font-size: 15px;
-    }
-
-    .wikipedia-link {
-        color: var(--link);
-        text-decoration: none;
-        font-size: 14px;
-        font-weight: bold;
-    }
-
-    .wikipedia-link:hover {
-        text-decoration: underline;
-    }
-
-    .result {
-        margin-bottom: 30px;
-    }
-
-    .result-url {
-        color: var(--text-muted);
-        font-size: 14px;
-        margin-bottom: 5px;
-        word-break: break-all;
-    }
-
-    .result-title {
-        font-size: 21px;
-        margin: 0 0 7px;
-    }
-
-    .result-title a {
-        color: var(--link);
-        text-decoration: none;
-    }
-
-    .result-title a:hover {
-        text-decoration: underline;
-    }
-
-    .result-description {
-        color: var(--text-muted);
-        line-height: 1.5;
-        font-size: 15px;
-    }
-
-    .result-source {
-        margin-top: 8px;
-        color: var(--text-subtle);
-        font-size: 13px;
-    }
-
-    .result-image {
-        display: block;
-        width: 180px;
-        max-height: 120px;
-        object-fit: cover;
-        border-radius: 8px;
-        margin-bottom: 12px;
-    }
-
-    .status {
-        color: var(--text-muted);
-        padding: 20px 0;
-    }
-
-    .error {
-        color: var(--error);
-    }
-
-    @media (max-width: 700px) {
         .topbar {
-            flex-direction: column;
-            align-items: stretch;
-            padding: 15px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 18px 30px;
+            border-bottom: 1px solid var(--border);
         }
 
         .logo {
-            text-align: center;
+            font-size: 26px;
+            font-weight: bold;
+            color: var(--accent);
+            text-decoration: none;
+            white-space: nowrap;
         }
 
         .search-container {
-            max-width: none;
+            flex: 1;
+            max-width: 750px;
         }
 
-        .results,
+        .search-form {
+            display: flex;
+            width: 100%;
+        }
+
+        .search-input {
+            flex: 1;
+            padding: 13px 16px;
+            font-size: 16px;
+            border: 1px solid var(--border-strong);
+            border-right: none;
+            border-radius: 8px 0 0 8px;
+            outline: none;
+            background: var(--surface);
+            color: var(--text);
+        }
+
+        .search-input::placeholder {
+            color: var(--text-subtle);
+        }
+
+        .search-input:focus {
+            border-color: var(--accent);
+        }
+
+        .search-button {
+            padding: 0 22px;
+            border: none;
+            background: var(--accent);
+            color: var(--on-accent);
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 0 8px 8px 0;
+            cursor: pointer;
+        }
+
+        .search-button:hover {
+            opacity: 0.9;
+        }
+
         .tabs {
-            padding-left: 15px;
-            padding-right: 15px;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 18px 25px 0;
+        }
+
+        .tabs a {
+            display: inline-block;
+            margin-right: 25px;
+            padding-bottom: 10px;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 15px;
+        }
+
+        .tabs a.active {
+            color: var(--text-strong);
+            border-bottom: 2px solid var(--accent);
+            font-weight: bold;
+        }
+
+        .results {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 25px;
+        }
+
+        .wikipedia-box {
+            display: none;
+            margin-bottom: 30px;
+            padding: 20px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            background: var(--surface);
+        }
+
+        .wikipedia-box.visible {
+            display: block;
+        }
+
+        .wikipedia-title {
+            margin: 0 0 10px;
+            font-size: 24px;
+            color: var(--text);
+        }
+
+        .wikipedia-label {
+            margin-bottom: 6px;
+            font-size: 13px;
+            font-weight: bold;
+            color: var(--text-muted);
+            text-transform: uppercase;
         }
 
         .wikipedia-content {
-            flex-direction: column;
+            display: flex;
+            gap: 18px;
+            align-items: flex-start;
         }
 
         .wikipedia-image {
-            width: 120px;
-            height: 120px;
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 8px;
+            flex-shrink: 0;
         }
-    }
-</style>
 
+        .wikipedia-description {
+            margin: 0 0 12px;
+            color: var(--text-muted);
+            line-height: 1.5;
+            font-size: 15px;
+        }
+
+        .wikipedia-link {
+            color: var(--link);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .wikipedia-link:hover {
+            text-decoration: underline;
+        }
+
+        .calculator-box {
+            position: relative;
+            overflow: hidden;
+            margin: 0 0 30px;
+            padding: 22px 24px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            background:
+                linear-gradient(135deg, var(--accent) 0 17px, transparent 17px) top left,
+                linear-gradient(225deg, var(--accent) 0 17px, transparent 17px) top right,
+                linear-gradient(315deg, var(--accent) 0 17px, transparent 17px) bottom right,
+                linear-gradient(45deg, var(--accent) 0 17px, transparent 17px) bottom left,
+                var(--surface);
+            background-repeat: no-repeat;
+            background-size: 24px 24px;
+        }
+
+        .calculator-label {
+            margin: 0 0 12px;
+            color: var(--text-muted);
+            font-size: 13px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .calculator-expression {
+            margin: 0 0 8px;
+            color: var(--text-muted);
+            font-size: 15px;
+        }
+
+        .calculator-answer {
+            margin: 0;
+            color: var(--accent);
+            font-size: 32px;
+            font-weight: bold;
+            overflow-wrap: anywhere;
+        }
+
+        .result {
+            margin-bottom: 30px;
+        }
+
+        .result-url {
+            color: var(--text-muted);
+            font-size: 14px;
+            margin-bottom: 5px;
+            word-break: break-all;
+        }
+
+        .result-title {
+            font-size: 21px;
+            margin: 0 0 7px;
+        }
+
+        .result-title a {
+            color: var(--link);
+            text-decoration: none;
+        }
+
+        .result-title a:hover {
+            text-decoration: underline;
+        }
+
+        .result-description {
+            color: var(--text-muted);
+            line-height: 1.5;
+            font-size: 15px;
+        }
+
+        .result-source {
+            margin-top: 8px;
+            color: var(--text-subtle);
+            font-size: 13px;
+        }
+
+        .result-image {
+            display: block;
+            width: 180px;
+            max-height: 120px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 12px;
+        }
+
+        .status {
+            color: var(--text-muted);
+            padding: 20px 0;
+        }
+
+        .error {
+            color: var(--error);
+        }
+
+        @media (max-width: 700px) {
+            .topbar {
+                flex-direction: column;
+                align-items: stretch;
+                padding: 15px;
+            }
+
+            .logo {
+                text-align: center;
+            }
+
+            .search-container {
+                max-width: none;
+            }
+
+            .results,
+            .tabs {
+                padding-left: 15px;
+                padding-right: 15px;
+            }
+
+            .wikipedia-content {
+                flex-direction: column;
+            }
+
+            .wikipedia-image {
+                width: 120px;
+                height: 120px;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
 <header class="topbar">
 
-<a href="index.html" class="logo">
-    GRONNFALK
-</a>
+    <a href="index.html" class="logo">
+        GRONNFALK
+    </a>
 
-<div class="search-container">
+    <div class="search-container">
 
-<form class="search-form" id="searchForm">
+        <form class="search-form" id="searchForm">
 
-    <input
-        type="text"
-        id="searchInput"
-        class="search-input"
-        placeholder="Search GronnFalk"
-        autocomplete="off"
-    >
+            <input
+                type="text"
+                id="searchInput"
+                class="search-input"
+                placeholder="Search GronnFalk"
+                autocomplete="off"
+            >
 
-    <button
-        type="submit"
-        class="search-button"
-    >
-        Search
-    </button>
+            <button
+                type="submit"
+                class="search-button"
+            >
+                Search
+            </button>
 
-</form>
+        </form>
 
-</div>
+    </div>
 
 </header>
 
 <nav class="tabs">
 
-<a id="webTab" class="active" href="#">
-    Web
-</a>
+    <a id="webTab" class="active" href="#">
+        Web
+    </a>
 
-<a id="imagesTab" href="#">
-    Images
-</a>
+    <a id="imagesTab" href="#">
+        Images
+    </a>
 
-<a id="newsTab" href="#">
-    News
-</a>
+    <a id="newsTab" href="#">
+        News
+    </a>
 
 </nav>
 
 <main class="results" id="results">
 
-<div
-    id="wikipediaBox"
-    class="wikipedia-box"
-></div>
+    <div
+        id="wikipediaBox"
+        class="wikipedia-box"
+    ></div>
 
-<div id="searchResults">
+    <div id="searchResults">
 
-    <div class="status">
-        Searching GronnFalk...
+        <div class="status">
+            Searching GronnFalk...
+        </div>
+
     </div>
-
-</div>
-```
 
 </main>
 
@@ -577,6 +617,236 @@ async function loadWikipedia(query) {
 }
 
 
+function calculateExpression(query) {
+
+    const input = query
+        .toLowerCase()
+        .replace(/×/g, "*")
+        .replace(/÷/g, "/")
+        .replace(/\bsquare root of\b/g, "sqrt")
+        .replace(/\bsqrt\b/g, "sqrt")
+        .trim();
+
+    if (!/[+\-*/%^()]|\bsqrt\b/.test(input)) {
+        return null;
+    }
+
+    const tokens = input.match(
+        /sqrt|(?:\d+(?:\.\d*)?|\.\d+)|[+\-*/%^()]/
+    );
+
+    const allTokens = input.match(
+        /sqrt|(?:\d+(?:\.\d*)?|\.\d+)|[+\-*/%^()]/g
+    );
+
+    if (
+        !allTokens ||
+        allTokens.join("") !== input.replace(/\s+/g, "")
+    ) {
+        return null;
+    }
+
+    let position = 0;
+
+    function peek() {
+        return allTokens[position];
+    }
+
+    function consume(expected) {
+
+        if (peek() !== expected) {
+            throw new Error("Invalid expression");
+        }
+
+        position++;
+
+    }
+
+    function parseExpression() {
+
+        let value = parseTerm();
+
+        while (peek() === "+" || peek() === "-") {
+
+            const operator = allTokens[position++];
+            const right = parseTerm();
+
+            value = operator === "+"
+                ? value + right
+                : value - right;
+
+        }
+
+        return value;
+
+    }
+
+    function parseTerm() {
+
+        let value = parsePower();
+
+        while (
+            peek() === "*" ||
+            peek() === "/" ||
+            peek() === "%"
+        ) {
+
+            const operator = allTokens[position++];
+            const right = parsePower();
+
+            if (
+                (operator === "/" || operator === "%") &&
+                right === 0
+            ) {
+                throw new Error("Cannot divide by zero");
+            }
+
+            if (operator === "*") value *= right;
+            if (operator === "/") value /= right;
+            if (operator === "%") value %= right;
+
+        }
+
+        return value;
+
+    }
+
+    function parsePower() {
+
+        let value = parseUnary();
+
+        if (peek() === "^") {
+
+            position++;
+            value = Math.pow(value, parsePower());
+
+        }
+
+        return value;
+
+    }
+
+    function parseUnary() {
+
+        if (peek() === "+") {
+
+            position++;
+            return parseUnary();
+
+        }
+
+        if (peek() === "-") {
+
+            position++;
+            return -parseUnary();
+
+        }
+
+        return parsePrimary();
+
+    }
+
+    function parsePrimary() {
+
+        const token = peek();
+
+        if (token === "sqrt") {
+
+            position++;
+            consume("(");
+
+            const value = parseExpression();
+
+            consume(")");
+
+            if (value < 0) {
+                throw new Error("Invalid square root");
+            }
+
+            return Math.sqrt(value);
+
+        }
+
+        if (token === "(") {
+
+            position++;
+
+            const value = parseExpression();
+
+            consume(")");
+
+            return value;
+
+        }
+
+        if (token && /^\d*\.?\d+$/.test(token)) {
+
+            position++;
+            return Number(token);
+
+        }
+
+        throw new Error("Invalid expression");
+
+    }
+
+    try {
+
+        const result = parseExpression();
+
+        if (
+            position !== allTokens.length ||
+            !Number.isFinite(result)
+        ) {
+            return null;
+        }
+
+        return Number.parseFloat(
+            result.toPrecision(12)
+        );
+
+    } catch (error) {
+
+        return null;
+
+    }
+
+}
+
+
+function renderCalculator(query, category) {
+
+    if (category !== "general") {
+        return;
+    }
+
+    const answer =
+        calculateExpression(query);
+
+    if (answer === null) {
+        return;
+    }
+
+    const calculator =
+        document.createElement("section");
+
+    calculator.className =
+        "calculator-box";
+
+    calculator.innerHTML =
+        '<div class="calculator-label">Calculator</div>' +
+        '<p class="calculator-expression">' +
+            escapeHTML(query) +
+        '</p>' +
+        '<p class="calculator-answer">' +
+            escapeHTML(answer) +
+        '</p>';
+
+    resultsContainer.prepend(calculator);
+
+}
+
+
 async function search(query, category) {
 
     if (!query) {
@@ -596,9 +866,7 @@ async function search(query, category) {
     searchInput.value =
         query;
 
-    setActiveTab(
-        category
-    );
+    setActiveTab(category);
 
     resultsContainer.innerHTML =
         '<div class="status">' +
@@ -625,7 +893,9 @@ async function search(query, category) {
             "&category=" +
             encodeURIComponent(category) +
             "&engines=" +
-            encodeURIComponent(getEnabledEngines().join(","));
+            encodeURIComponent(
+                getEnabledEngines().join(",")
+            );
 
         const response =
             await fetch(
@@ -661,7 +931,9 @@ async function search(query, category) {
         }
 
         displayResults(
-            data.results
+            data.results,
+            query,
+            category
         );
 
     } catch (error) {
@@ -676,12 +948,14 @@ async function search(query, category) {
             'Unable to load search results.' +
             '</div>';
 
+        renderCalculator(query, category);
+
     }
 
 }
 
 
-function displayResults(results) {
+function displayResults(results, query, category) {
 
     if (
         !results ||
@@ -692,6 +966,8 @@ function displayResults(results) {
             '<div class="status">' +
             'No results found.' +
             '</div>';
+
+        renderCalculator(query, category);
 
         return;
 
@@ -710,9 +986,7 @@ function displayResults(results) {
             "Untitled result";
 
         const url =
-            safeURL(
-                result.url
-            );
+            safeURL(result.url);
 
         const description =
             result.content ||
@@ -735,9 +1009,7 @@ function displayResults(results) {
             );
 
         const resultElement =
-            document.createElement(
-                "article"
-            );
+            document.createElement("article");
 
         resultElement.className =
             "result";
@@ -802,11 +1074,11 @@ function displayResults(results) {
                 sourceText +
             '</div>';
 
-        resultsContainer.appendChild(
-            resultElement
-        );
+        resultsContainer.appendChild(resultElement);
 
     });
+
+    renderCalculator(query, category);
 
 }
 
@@ -827,19 +1099,11 @@ searchForm.addEventListener(
         const params =
             new URLSearchParams();
 
-        params.set(
-            "q",
-            query
-        );
-
-        params.set(
-            "category",
-            "general"
-        );
+        params.set("q", query);
+        params.set("category", "general");
 
         window.location.href =
-            "results.html?" +
-            params.toString();
+            "results.html?" + params.toString();
 
     }
 );
