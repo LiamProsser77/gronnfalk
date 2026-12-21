@@ -128,5 +128,3 @@ GronnFalk is open source, allowing the community to inspect how the project
 works and how search data is processed.
 
 ----
-
-**No AI. No profiling. Just search.**
