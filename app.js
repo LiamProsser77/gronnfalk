@@ -35,7 +35,7 @@ function getEnabledEngines() {
 
 function escapeHTML(text) {
     const div = document.createElement("div");
-    div.textContent = text || "";
+    div.textContent = text === null || text === undefined ? "" : String(text);
     return div.innerHTML;
 }
 
@@ -133,6 +133,215 @@ function showError(message) {
             <p>${escapeHTML(message)}</p>
         </div>
     `;
+}
+
+function calculateExpression(query) {
+    const input = query
+        .toLowerCase()
+        .replace(/×/g, "*")
+        .replace(/÷/g, "/")
+        .replace(/\bsquare root of\b/g, "sqrt")
+        .trim();
+
+    if (!/[+\-*/%^()]|\bsqrt\b/.test(input)) {
+        return null;
+    }
+
+    const tokens = input.match(
+        /sqrt|\d+(?:\.\d*)?|\.\d+|[+\-*/%^()]|\s+/g
+    );
+
+    if (!tokens) {
+        return null;
+    }
+
+    const allTokens = tokens.filter(function (token) {
+        return !/^\s+$/.test(token);
+    });
+
+    if (
+        allTokens.join("") !== input.replace(/\s+/g, "")
+    ) {
+        return null;
+    }
+
+    let position = 0;
+
+    function peek() {
+        return allTokens[position];
+    }
+
+    function parseExpression() {
+        let value = parseTerm();
+
+        while (peek() === "+" || peek() === "-") {
+            const operator = allTokens[position++];
+            const right = parseTerm();
+
+            value = operator === "+"
+                ? value + right
+                : value - right;
+        }
+
+        return value;
+    }
+
+    function parseTerm() {
+        let value = parsePower();
+
+        while (
+            peek() === "*" ||
+            peek() === "/" ||
+            peek() === "%"
+        ) {
+            const operator = allTokens[position++];
+            const right = parsePower();
+
+            if (
+                (operator === "/" || operator === "%") &&
+                right === 0
+            ) {
+                throw new Error("Division by zero");
+            }
+
+            if (operator === "*") value *= right;
+            if (operator === "/") value /= right;
+            if (operator === "%") value %= right;
+        }
+
+        return value;
+    }
+
+    function parsePower() {
+        let value = parseUnary();
+
+        if (peek() === "^") {
+            position++;
+            value = Math.pow(value, parsePower());
+        }
+
+        return value;
+    }
+
+    function parseUnary() {
+        if (peek() === "+") {
+            position++;
+            return parseUnary();
+        }
+
+        if (peek() === "-") {
+            position++;
+            return -parseUnary();
+        }
+
+        return parsePrimary();
+    }
+
+    function parsePrimary() {
+        const token = peek();
+
+        if (token === "sqrt") {
+            position++;
+
+            let value;
+
+            if (peek() === "(") {
+                position++;
+                value = parseExpression();
+
+                if (peek() !== ")") {
+                    throw new Error("Invalid expression");
+                }
+
+                position++;
+            } else {
+                value = parseUnary();
+            }
+
+            if (value < 0) {
+                throw new Error("Invalid square root");
+            }
+
+            return Math.sqrt(value);
+        }
+
+        if (token === "(") {
+            position++;
+
+            const value = parseExpression();
+
+            if (peek() !== ")") {
+                throw new Error("Invalid expression");
+            }
+
+            position++;
+
+            return value;
+        }
+
+        if (token && /^\d*\.?\d+$/.test(token)) {
+            position++;
+            return Number(token);
+        }
+
+        throw new Error("Invalid expression");
+    }
+
+    try {
+        const result = parseExpression();
+
+        if (
+            position !== allTokens.length ||
+            !Number.isFinite(result)
+        ) {
+            return null;
+        }
+
+        return Number.parseFloat(result.toPrecision(12));
+
+    } catch (error) {
+        return null;
+    }
+}
+
+function createCalculator(query) {
+    if (currentCategory !== "general") {
+        return null;
+    }
+
+    const answer = calculateExpression(query);
+
+    if (answer === null) {
+        return null;
+    }
+
+    const calculator = document.createElement("section");
+
+    calculator.className = "calculator-box";
+
+    calculator.innerHTML = `
+        <div class="calculator-label">
+            Calculator
+        </div>
+
+        <p class="calculator-expression">
+            ${escapeHTML(query)}
+        </p>
+
+        <p class="calculator-answer">
+            ${escapeHTML(answer)}
+        </p>
+    `;
+
+    return calculator;
+}
+
+function addCalculator(container) {
+    const calculator = createCalculator(currentQuery);
+
+    if (calculator) {
+        container.appendChild(calculator);
+    }
 }
 
 function createWebResult(result) {
@@ -310,6 +519,7 @@ async function searchSearXNG() {
 
         const searchURL = new URL("/search", SEARXNG_API);
         searchURL.search = params.toString();
+
         const response = await fetch(searchURL.href);
 
         if (!response.ok) {
@@ -321,6 +531,7 @@ async function searchSearXNG() {
         const data = await response.json();
 
         displayResults(data);
+
     } catch (error) {
         console.error(error);
 
@@ -338,6 +549,8 @@ function displayResults(data) {
     const navigation = createNavigation();
 
     container.appendChild(navigation);
+
+    addCalculator(container);
 
     const results = data.results || [];
 
