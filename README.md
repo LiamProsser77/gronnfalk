@@ -168,6 +168,8 @@ Need help or want to connect? Join the GronnFalk community:
 <table><tr><td><a href="https://app.element.io/#/room/#gronnfalk:matrix.org"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Element_(software)_logo_(2024).svg" width="48" height="48" alt="Element"></a></td><td>&nbsp;&nbsp;&nbsp;&nbsp;<strong>Main GronnFalk room</strong>&nbsp;&nbsp;&nbsp;&nbsp;</td></tr></table>
 
 [Norwegian GronnFalk room](https://app.element.io/#/room/#gronnfalk-norge:matrix.org)
+<br>
+[Romanian GronnFalk room](https://app.element.io/#/room/#gronnfalk-romana:opensuse.org)
 
 ## What GronnFalk is not
 
