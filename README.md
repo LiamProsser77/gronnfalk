@@ -24,11 +24,11 @@ GronnFalk is a simple, hackable metasearch engine that gives you real, private s
   
 [4get](https://search.yonderly.org)
   
-[DuckDuckGo](https://duckduckgo.com/)
+[DuckDuckGo](https://duckduckgo.com/) (SearXNG)
   
-[Brave](https://search.brave.com/)
+[Brave](https://search.brave.com/) (SearXNG)
   
-[Google](https://google.com)
+[Google](https://google.com) (SearXNG)
   
 [Degoog](https://degoog.org/)
   
